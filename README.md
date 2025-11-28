@@ -27,8 +27,12 @@ django-admin startproject <site>
 #where site here is webapp and generates webapp directory
 
 ```
+4. May need to generate the staticfiles directory using:
+```
+python manage.py collectstatic
+```
 
-4. Customize port to allow external IPs if desired
+5. Customize port to allow external IPs if desired
 By default the server runs on localhost to further adjust this so that it runs on external ip and can be access from a different computer you need to adjust.
 
 ```
@@ -52,6 +56,34 @@ From the directory that contains manage.py do:
 python manage.py runserver A.B.C.D:8001
 ```
 
+### FAQs
+
+#### Add Default Super user
+
+```
+python manage.py createsuperuser
+```
+
+#### Update Database
+
+1. Ensure data is visible for admin login by adding this to admin.py
+```
+admin.site.register(<NewTable>)
+```
+
+Update the database by doing the following:
+```
+python manage.py createmigrations <NewTable>
+python manage.py migrate 
+```
+2. Ensure Database is initialized
+```
+python manage.py shell
+```
+
+3. Login as admin to validate that the new Table exists
+
 ## References
 
-*[Django Project Tutorial](https://www.djangoproject.com/start/)
+* [Django Project Tutorial](https://www.djangoproject.com/start/)
+* [Django References](https://docs.djangoproject.com/en/5.2/ref/)

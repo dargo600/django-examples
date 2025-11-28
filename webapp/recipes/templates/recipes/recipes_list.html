@@ -1,0 +1,15 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+Recipes
+{% endblock %}
+
+{% block content %}
+    <h1>Recipes</h1>
+    <section>
+        {% for recipe in recipes %}
+            <h2>{{ recipe.name }}</h2>
+            <p> {{ recipe.description }}</p>
+        {% endfor %}
+    </section>
+{% endblock %}
